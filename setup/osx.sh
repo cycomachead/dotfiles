@@ -9,7 +9,7 @@
 
 cd "$(dirname "$0")"
 
-# Ask for the administrator password once (reuses a migrate/tools.sh session)
+# Ask for the administrator password once (reuses a session from a parent script)
 source ./sudo_session.sh
 
 ###############################################################################

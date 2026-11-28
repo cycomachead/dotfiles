@@ -33,6 +33,13 @@ chmod +x ./setup/osx.sh
 
 # Install a bunch of development tools
 ./setup/tools.sh
+./setup/mise.sh
+
+# Dock, Finder sidebar, login items, and installers Homebrew can't provide
+./setup/dock.sh
+./setup/finder_sidebar.sh
+./setup/login_items.sh
+./setup/installers.sh
 
 echo "Xcode Must be Installed."
 xcode-select --install

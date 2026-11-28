@@ -4,7 +4,7 @@ set -e  # Exit on error
 
 echo "Setting up mise and development tools..."
 
-# Run from a shell that predates Homebrew (e.g. migrate_from_mac_pro.sh),
+# Run from a shell that predates Homebrew (e.g. right after tools.sh),
 # brew isn't on the PATH yet.
 if [ -x /opt/homebrew/bin/brew ]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -28,7 +28,7 @@ fi
 
 # Create symlink to .mise.toml
 echo "Symlinking configuration..."
-ln -sf "$(pwd)/$CONFIG_FILE" "$HOME/.mise.toml"
+ln -sf "$(cd "$(dirname "$0")" && pwd)/$CONFIG_FILE" "$HOME/.mise.toml"
 
 # Install all tools from config
 echo "Installing development tools..."
