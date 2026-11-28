@@ -257,11 +257,26 @@ defaults write com.apple.dock showhidden -bool true
 # Safari & WebKit                                                             #
 ###############################################################################
 
-# Web development: Develop menu and Web Inspector
-defaults write com.apple.Safari IncludeDevelopMenu -bool true
-defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true
-defaults write com.apple.Safari "com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled" -bool true
-defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
+# Safari is sandboxed; these land in its container's preferences. Quit Safari
+# first (this script kills it at the end) or it may save over them.
+
+# No Develop menu / web developer features, but the hidden Debug menu on.
+# Newer Safari also keeps WebKitPreferences.developerExtrasEnabled and turns
+# "Show features for web developers" back on at launch from it.
+defaults write com.apple.Safari IncludeDevelopMenu -bool false
+defaults write com.apple.Safari "WebKitPreferences.developerExtrasEnabled" -bool false
+defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool false
+defaults write com.apple.Safari "com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled" -bool false
+defaults write com.apple.Safari IncludeInternalDebugMenu -bool true
+# Always show the tab bar, the Favorites (bookmarks) bar and the status bar
+defaults write com.apple.Safari AlwaysShowTabBar -bool true
+defaults write com.apple.Safari ShowFavoritesBar-v2 -bool true
+defaults write com.apple.Safari ShowFavoritesBar -bool true
+defaults write com.apple.Safari ShowOverlayStatusBar -bool true
+# Cmd-1 through Cmd-9 open Favorites, not tabs
+defaults write com.apple.Safari Command1Through9SwitchesTabs -bool false
+# Don't tint the tab bar with the page's color ("Show color in tab bar" off)
+defaults write com.apple.Safari NeverUseBackgroundColorInToolbar -bool true
 # Personal prefs: full URL, icons in tabs, downloads to ~/Desktop
 defaults write com.apple.Safari ShowFullURLInSmartSearchField -bool true
 defaults write com.apple.Safari ShowIconsInTabs -bool true
