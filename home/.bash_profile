@@ -89,6 +89,9 @@ fi
 # macOS-only binary; doesn't exist on Linux.
 if [ -x /usr/libexec/path_helper ]; then
   eval "$(/usr/libexec/path_helper)"
+  # path_helper moves /usr/bin & co. back to the front; put Homebrew first
+  # again so its bash, git, python, etc. win over Apple's.
+  [ -n "$HOMEBREW_PREFIX" ] && export PATH="$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:$PATH"
 fi
 
 if command -v ngrok &>/dev/null; then
