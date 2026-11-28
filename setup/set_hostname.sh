@@ -1,6 +1,7 @@
 # Set computer name (as done via System Preferences → Sharing)
-echo 'Please enter a hostname.'
-read NEW_HOSTNAME
+CURRENT="$(scutil --get ComputerName)"
+read -r -p "Hostname [$CURRENT, Enter to keep]: " NEW_HOSTNAME
+[ -z "$NEW_HOSTNAME" ] && exit 0
 SAFE_HOSTNAME=${NEW_HOSTNAME// /-}
 sudo scutil --set ComputerName "${NEW_HOSTNAME}"
 sudo scutil --set HostName "${NEW_HOSTNAME}"

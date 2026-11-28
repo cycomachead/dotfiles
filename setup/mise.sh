@@ -4,6 +4,12 @@ set -e  # Exit on error
 
 echo "Setting up mise and development tools..."
 
+# Run from a shell that predates Homebrew (e.g. migrate_from_mac_pro.sh),
+# brew isn't on the PATH yet.
+if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
 # Install mise
 echo "Installing mise..."
 brew install mise
@@ -30,7 +36,8 @@ mise install
 
 echo "Install complete!"
 
-mise use -g node@lts ruby@3.4 python@3.12
+# Versions come from the ~/.mise.toml linked above; a `mise use -g` here
+# would only duplicate them in ~/.config/mise/config.toml (and warn).
 
 # home/.bashrc already activates mise; only add it to a .bashrc that doesn't.
 if ! grep -q 'mise activate' ~/.bashrc 2>/dev/null; then

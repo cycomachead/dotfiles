@@ -1,7 +1,7 @@
 # These are the basics I think I cannot get by without annoyance. :)
 
 brew "bash"
-brew "bash-completion"
+brew "bash-completion@2"
 brew "git"
 brew "jq"
 brew "mise"

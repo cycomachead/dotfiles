@@ -3,24 +3,20 @@
 # Originally from
 # ~/.osx — http://mths.be/osx
 # https://github.com/mathiasbynens/dotfiles/blob/main/.macos
+#
+# Checked against macOS 27 on a Mac Studio (2026-11). Settings that macOS no
+# longer reads, or that only apply to laptops, have been removed.
 
-# Ask for the administrator password upfront
-sudo -v
+cd "$(dirname "$0")"
 
-# Keep-alive: update existing `sudo` time stamp until `.osx` has finished
-while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+# Ask for the administrator password once (reuses a migrate/tools.sh session)
+source ./sudo_session.sh
 
 ###############################################################################
 # General UI/UX                                                               #
 ###############################################################################
 
 ./set_hostname.sh
-
-# Set standby delay to 30 min (default is 1 hour)
-sudo pmset -a standbydelay 1800
-
-# Menu bar: disable transparency
-defaults write NSGlobalDomain AppleEnableMenuBarTransparency -bool false
 
 # Always show scrollbars
 defaults write NSGlobalDomain AppleShowScrollBars -string "Always"
@@ -51,32 +47,12 @@ defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
 # Disable auto brightness settings
 # TODO
 
-# Set Help Viewer windows to non-floating mode
-defaults write com.apple.helpviewer DevMode -bool true
-
 # Reveal IP address, hostname, OS version, etc. when clicking the clock
 # in the login window
 sudo defaults write /Library/Preferences/com.apple.loginwindow AdminHostInfo HostName
 
-# Increase window resize speed for Cocoa applications
-defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
-
-# Expand save panel by default
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
-
-# Expand print panel by default
-defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool true
 defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool true
-
-# Save to disk (not to iCloud) by default
-defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
-
-# Automatically quit printer app once the print jobs complete
-defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
-
-# Disable the “Are you sure you want to open this application?” dialog
-defaults write com.apple.LaunchServices LSQuarantine -bool false
 
 
 ###############################################################################
@@ -84,6 +60,7 @@ defaults write com.apple.LaunchServices LSQuarantine -bool false
 ###############################################################################
 
 # Trackpad: enable tap to click for this user and for the login screen
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
@@ -96,11 +73,6 @@ defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 # Enable full keyboard access for all controls
 # (e.g. enable Tab in modal dialogs)
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
-
-# Automatically illuminate built-in MacBook keyboard in low light
-defaults write com.apple.BezelServices kDim -bool true
-# Turn off keyboard illumination when computer is not used for 3 minutes
-defaults write com.apple.BezelServices kDimTime -int 180
 
 ###############################################################################
 # Screen                                                                      #
@@ -119,9 +91,6 @@ defaults write com.apple.screencapture type -string "png"
 # Disable shadow in screenshots
 defaults write com.apple.screencapture disable-shadow -bool true
 
-# Enable subpixel font rendering on non-Apple LCDs
-defaults write NSGlobalDomain AppleFontSmoothing -int 2
-
 sudo defaults write /Library/Preferences/com.apple.loginwindow showInputMenu -bool true
 
 
@@ -129,42 +98,18 @@ sudo defaults write /Library/Preferences/com.apple.loginwindow showInputMenu -bo
 # Energy saving                                                               #
 ###############################################################################
 
-# Enable lid wakeup
-sudo pmset -a lidwake 1
-
 # Restart automatically on power loss
 sudo pmset -a autorestart 1
 
-# Restart automatically if the computer freezes
-sudo systemsetup -setrestartfreeze on
+# Restart automatically if the computer freezes (needs Full Disk Access for
+# the terminal on recent macOS; harmless if refused)
+sudo systemsetup -setrestartfreeze on 2>/dev/null ||
+    echo "Skipped restart-on-freeze (give the terminal Full Disk Access to set it)"
 
-# Sleep the display after 15 minutes
+# Sleep the display after 15 minutes; never sleep the machine itself.
+# (A Mac Studio has no lid, battery, standby delay or hibernation setting.)
 sudo pmset -a displaysleep 15
-
-# Disable machine sleep while charging
-sudo pmset -c sleep 0
-
-# Set machine sleep to 5 minutes on battery
-sudo pmset -b sleep 5
-
-# Set standby delay to 24 hours (default is 1 hour)
-sudo pmset -a standbydelay 86400
-
-# Never go into computer sleep mode
-# sudo systemsetup -setcomputersleep Off > /dev/null
-
-# Hibernation mode
-# 0: Disable hibernation (speeds up entering sleep mode)
-# 3: Copy RAM to disk so the system state can still be restored in case of a
-#    power failure.
-sudo pmset -a hibernatemode 0
-
-# Remove the sleep image file to save disk space
-# sudo rm /private/var/vm/sleepimage
-# # Create a zero-byte file instead…
-# sudo touch /private/var/vm/sleepimage
-# # …and make sure it can’t be rewritten
-# sudo chflags uchg /private/var/vm/sleepimage
+sudo pmset -a sleep 0
 
 ###############################################################################
 # TextEdit   (Controls QuickLook Settings too...)                             #
@@ -214,9 +159,6 @@ defaults write com.apple.finder ShowStatusBar -bool true
 # Finder: show path bar
 defaults write com.apple.finder ShowPathbar -bool true
 
-# Finder: allow text selection in Quick Look
-defaults write com.apple.finder QLEnableTextSelection -bool true
-
 # Hide the Desktop
 defaults write com.apple.finder CreateDesktop -bool false
 
@@ -243,6 +185,7 @@ defaults write com.apple.frameworks.diskimages skip-verify-remote -bool true
 defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 
 # New window location; must specify a full path.
+defaults write com.apple.finder NewWindowTarget -string "PfDe"
 defaults write com.apple.finder NewWindowTargetPath -string "file://$HOME/Desktop/"
 
 # Change AirDrop Downloads location to Desktop
@@ -255,7 +198,8 @@ defaults write com.apple.NetworkBrowser BrowseAllInterfaces -bool true
 defaults write com.apple.finder SidebarTagsSctionDisclosedState -int 0
 
 # Show the ~/Library folder
-chflags nohidden ~/Library && xattr -d com.apple.FinderInfo ~/Library
+chflags nohidden ~/Library
+xattr -d com.apple.FinderInfo ~/Library 2>/dev/null || true
 
 # Show the /Volumes folder
 sudo chflags nohidden /Volumes
@@ -268,7 +212,7 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict \
 	Privileges -bool true
 
 ###############################################################################
-# Dock, Dashboard, and hot corners                                            #
+# Dock and Mission Control                                            #
 ###############################################################################
 
 # Enable highlight hover effect for the grid view of a stack (Dock)
@@ -313,17 +257,24 @@ defaults write com.apple.dock showhidden -bool true
 # Safari & WebKit                                                             #
 ###############################################################################
 
-# General Web Development Settings (inspectors, debug menus, etc)
-# Personal prefs: Icons in tabs, 1pw button, save to ~/Desktop
-defaults import -app Safari setup/app-preferences/safari.plist
+# Web development: Develop menu and Web Inspector
+defaults write com.apple.Safari IncludeDevelopMenu -bool true
+defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true
+defaults write com.apple.Safari "com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled" -bool true
+defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
+# Personal prefs: full URL, icons in tabs, downloads to ~/Desktop
+defaults write com.apple.Safari ShowFullURLInSmartSearchField -bool true
+defaults write com.apple.Safari ShowIconsInTabs -bool true
+defaults write com.apple.Safari DownloadsPath -string "$HOME/Desktop"
+# (app-preferences/safari.plist is the Mac Pro's full Safari dump, kept for
+# reference; importing it would replace all of Safari's current settings.)
 
 ###############################################################################
 # Terminal                                                                    #
 ###############################################################################
 
 # Use a modified version of the Pro theme by default in Terminal.app
-# TODO: Fix project based on display type
-open "~/Dropbox/Projects/dotfiles/apps/Michael.terminal"
+open "../apps/Michael.terminal"
 sleep 1 # Wait a bit to make sure the theme is loaded
 defaults write com.apple.terminal "Default Window Settings" -string "Michael"
 defaults write com.apple.terminal "Startup Window Settings" -string "Michael"
@@ -341,12 +292,6 @@ defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 #      Address Book, Dashboard, iCal, TextEdit, and Disk Utility              #
 ###############################################################################
 
-# Enable the debug menu in Address Book
-defaults write com.apple.addressbook ABShowDebugMenu -bool true
-
-# Enable the debug menu in iCal (pre-10.8)
-# defaults write com.apple.iCal IncludeDebugMenu -bool true
-
 # Use plain text mode for new TextEdit documents
 defaults write com.apple.TextEdit RichText -int 0
 
@@ -355,14 +300,8 @@ defaults write com.apple.TextEdit PlainTextEncoding -int 4
 defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
 
 ###############################################################################
-# Mac App Store                                                               #
+# Menu bar                                                                    #
 ###############################################################################
-
-# Enable the WebKit Developer Tools in the Mac App Store
-defaults write com.apple.appstore WebKitDeveloperExtras -bool true
-
-# Enable Debug Menu in the Mac App Store
-defaults write com.apple.appstore ShowDebugMenu -bool true
 
 ## Menu Bar Spacing
 defaults -currentHost write -globalDomain NSStatusItemSpacing -int 10
@@ -372,12 +311,23 @@ defaults -currentHost write -globalDomain NSStatusItemSelectionPadding -int 10
 # defaults -currentHost delete -globalDomain NSStatusItemSpacing
 # defaults -currentHost delete -globalDomain NSStatusItemSelectionPadding
 
+# Hide the Spotlight and Siri menu bar items (LaunchBar replaces both)
+defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
+defaults write com.apple.Siri StatusMenuVisible -bool false
+
+###############################################################################
+# LaunchBar                                                                   #
+###############################################################################
+
+# No Dock icon (it lives in the menu bar). Applies on LaunchBar's next launch.
+defaults write at.obdev.LaunchBar ShowDockIcon -bool false
+
 ###############################################################################
 # Kill affected applications                                                  #
 ###############################################################################
 
-for app in "Address Book" "Calendar" "Contacts" "Dock" "Finder" \
-	"Mail" "Safari" "SystemUIServer" "Terminal"; do
+# Terminal is left running: this script is probably running in it.
+for app in "Calendar" "Contacts" "ControlCenter" "Dock" "Finder" "Mail" "Safari" "SystemUIServer"; do
 	killall "$app" > /dev/null 2>&1
 done
-echo "Done. Note that some of these changes require a logout/restart to take effect."
+echo "Done. Some of these changes need a logout/restart (Terminal: a relaunch) to take effect."

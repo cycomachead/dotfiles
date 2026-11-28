@@ -25,8 +25,6 @@ mas "Yubico Authenticator", id: 1497506650
 =======
 >>>>>>> 5fccced96ecf47032499a769f7fb7aa20091d4d4
 vscode "adamhartford.vscode-base64"
-vscode "aki77.haml-lint"
-vscode "aki77.rails-routes"
 vscode "alexkrechik.cucumberautocomplete"
 vscode "benspaulding.procfile"
 vscode "blodwynn.featurehighlight"
@@ -131,7 +129,6 @@ mas "Microsoft PowerPoint", id: 462062816
 mas "Microsoft Word", id: 462054704
 mas "Nitro", id: 1591292532
 mas "Pages", id: 409201541
-mas "Parcel Classic", id: 639968404
 mas "Screens 5", id: 1663047912
 mas "Slack", id: 803453959
 mas "The Unarchiver", id: 425424353
@@ -140,8 +137,6 @@ mas "Xcode", id: 497799835
 mas "Xerox Print and Scan Experience", id: 6443456959
 mas "Yubico Authenticator", id: 1497506650
 vscode "adamhartford.vscode-base64"
-vscode "aki77.haml-lint"
-vscode "aki77.rails-routes"
 vscode "alexkrechik.cucumberautocomplete"
 vscode "benspaulding.procfile"
 vscode "blodwynn.featurehighlight"
@@ -362,17 +357,12 @@ cask "backblaze-restore"
 cask "claude"
 # Endpoint health checks for Duo-protected applications
 cask "duo-desktop"
-# Transcode and manipulate REDCODE RAW footage
-cask "redcine-x-pro"
 
 mas "Copilot", id: 6738511300
 mas "Parcel", id: 375589283
-mas "Parcel Classic", id: 639968404
 mas "WhatsApp", id: 310633997
 mas "XiaoSaiViewer", id: 1590273176
 vscode "adamhartford.vscode-base64"
-vscode "aki77.haml-lint"
-vscode "aki77.rails-routes"
 vscode "alexkrechik.cucumberautocomplete"
 vscode "anthropic.claude-code"
 vscode "benspaulding.procfile"

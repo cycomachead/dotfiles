@@ -19,11 +19,12 @@ if $IS_MACOS; then
 
   # NOTE: this *replaces* PATH rather than appending to it, so it must stay
   # macOS-only -- on Linux it would throw away the real system PATH.
-  export PATH='/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Library/TeX/texbin:/opt/homebrew/bin:./bin:/Users/michael/.luarocks/bin:/Users/michael/bin:/Users/michael/Library/Python/3.9/bin:/Users/michael/Library/TexShop/bin:/Library/Tex/texbin:/opt/X11/bin'
+  export PATH='/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Library/TeX/texbin:./bin:/Users/michael/.luarocks/bin:/Users/michael/bin:/Users/michael/Library/Python/3.9/bin:/Users/michael/Library/TexShop/bin:/Library/Tex/texbin:/opt/X11/bin'
 fi
 
-# This was moved from the end of bash_profile to bashrc.
-export PATH="$BREW/sbin:$PATH"
+# Homebrew goes ahead of the system dirs (the PATH above was reset), so its
+# bash, git, curl, python, etc. are used instead of Apple's.
+export PATH="$BREW/bin:$BREW/sbin:$PATH"
 
 # Brew bin paths already loaded so brew can be loaded.
 paths=(

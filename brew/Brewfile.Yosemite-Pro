@@ -4,8 +4,6 @@ tap "openresty/brew"
 brew "awscli"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# Programmable completion for Bash 3.2
-brew "bash-completion"
 # Programmable completion for Bash 4.2+
 brew "bash-completion@2"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -58,8 +56,6 @@ brew "openresty/brew/openresty"
 brew "overmind"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
-# Perl compatible regular expressions library
-brew "pcre"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Object-relational database system
@@ -178,8 +174,6 @@ cask "backblaze-restore"
 cask "claude"
 # Endpoint health checks for Duo-protected applications
 cask "duo-desktop"
-# Transcode and manipulate REDCODE RAW footage
-cask "redcine-x-pro"
 
 mas "1Password for Safari", id: 1569813296
 mas "Apple Configurator", id: 1037126344
@@ -197,7 +191,6 @@ mas "MixEffect", id: 1555812675
 mas "Motion", id: 434290957
 mas "Numbers", id: 409203825
 mas "Parcel", id: 375589283
-mas "Parcel Classic", id: 639968404
 mas "Patterns", id: 429449079
 mas "Photomator", id: 1444636541
 mas "SDIScanConverter", id: 1132602463
@@ -208,8 +201,6 @@ mas "Under My Roof", id: 1524335878
 mas "WhatsApp", id: 310633997
 mas "XiaoSaiViewer", id: 1590273176
 vscode "adamhartford.vscode-base64"
-vscode "aki77.haml-lint"
-vscode "aki77.rails-routes"
 vscode "alexkrechik.cucumberautocomplete"
 vscode "anthropic.claude-code"
 vscode "benspaulding.procfile"

@@ -7,7 +7,6 @@ brew "python@3.13"
 brew "jupyterlab", link: false
 brew "python@3.13"
 brew "overmind"
-brew "pcre"
 brew "qt"
 brew "rclone"
 brew "docker-compose", link: false

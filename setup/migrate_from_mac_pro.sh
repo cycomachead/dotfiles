@@ -22,6 +22,11 @@
 
 set -euo pipefail
 
+# The whole script is one { ... } block, so bash reads all of it before
+# running any of it. Editing the file (e.g. `git pull` in the setup step)
+# while it runs then can't make it execute half-lines.
+{
+
 SRC="${SRC:-/Volumes/Michael/Users/michael}"
 # The Mac Pro's system (Data) volume; only used for the settings backup.
 SYS_SRC="${SYS_SRC:-/Volumes/Macintosh HD - Data}"
@@ -52,7 +57,7 @@ INSTALLERS_DIR="dev/installers"
 EXCLUDES=(.DS_Store .Trash .dropbox.cache node_modules)
 
 # Setup scripts offered after the copy, in order. All run from setup/.
-SETUP_STEPS=(link_home_files.sh tools.sh mise.sh osx.sh dock.sh installers.sh)
+SETUP_STEPS=(link_home_files.sh tools.sh mise.sh osx.sh dock.sh finder_sidebar.sh login_items.sh installers.sh)
 
 GO=false
 DO_COPY=true
@@ -315,11 +320,19 @@ do_setup() {
         warn "Could not fast-forward $DOTFILES; using it as it is."
     fi
 
+    # One sudo password for every step (tools.sh's installers, osx.sh, ...).
+    source "$DOTFILES/setup/sudo_session.sh"
+
     local step
     for step in "${SETUP_STEPS[@]}"; do
         if [ ! -f "$DOTFILES/setup/$step" ]; then
             warn "setup/$step not found, skipping"
             continue
+        fi
+        # tools.sh may have just installed Homebrew; put it first on the PATH
+        # the later steps inherit.
+        if [ -x /opt/homebrew/bin/brew ]; then
+            eval "$(/opt/homebrew/bin/brew shellenv)"
         fi
         if confirm "Run setup/$step?"; then
             # HOME is passed through so a DEST override applies here too.
@@ -348,3 +361,5 @@ if $DO_SETUP; then
 fi
 
 say "Done."
+exit
+}
