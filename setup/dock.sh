@@ -4,6 +4,8 @@
 
 # Empty the macOS Dock (left side)
 defaults write com.apple.dock persistent-apps -array
+# ...and the right side: no Downloads stack or other folders.
+defaults write com.apple.dock persistent-others -array
 
 append-to-dock() {
     local app_name="$1"
@@ -34,13 +36,13 @@ append-to-dock() {
     echo "Added $app_name to dock"
 }
 
-# Add apps one by one in your preferred order
+# Add apps one by one in your preferred order.
+# This is the Mac Pro's Dock as of 2026-11, left to right.
 
 MACOS_15_SYSTEM="/System/Applications"
 MACOS_15_SECURE="/System/Cryptexes/App/System/Applications"
 
 append-to-dock "Safari" "$MACOS_15_SECURE"
-append-to-dock "Safari Technology Preview"
 append-to-dock "Google Chrome Canary"
 append-to-dock "Fantastical"
 append-to-dock "Photos" "$MACOS_15_SYSTEM"
