@@ -1,5 +1,8 @@
 tap "openresty/brew"
-brew "lua@5.1"
-brew "luarocks"
+# lua 5.1 and luarocks come from mise (see snapCloud .tool-versions)
+brew "mise"
+brew "gcc"
+brew "postgresql@16" # TODO: move to postgresql@18
 
-brew "openresty/brew/openresty"
+# The geoip module needs a library that is no longer in homebrew.
+brew "openresty/brew/openresty", args: ["without-geoip"]

@@ -10,37 +10,8 @@ IS_MACOS=false
 # Shorthand just for readability.
 BREW=$HOMEBREW_PREFIX;
 
-# Luarocks 3 and Lua 5.1 tools (added by snapCloud)
-# This assumes everything is lua 5.1, fine for me...
-export LUA_VERSION="5.1"
-lua_paths=(
-  "./?.lua"
-  "./?/init.lua"
-  "$BREW/lib/lua/5.1/?.lua"
-  "$BREW/lib/lua/5.1/?/init.lua"
-  "$BREW/share/lua/5.1/?.lua"
-  "$BREW/share/lua/5.1/?/init.lua"
-  "$HOME/.luarocks/share/lua/5.1/?.lua"
-  "$HOME/.luarocks/share/lua/5.1/?/init.lua"
-)
-# Only exists if luarocks is actually installed via brew on this box.
-if [ -d "$HOMEBREW_CELLAR/luarocks" ]; then
-  LUAROCKS_VERSION=$(ls "$HOMEBREW_CELLAR/luarocks" | tail -n 1);
-  lua_paths+=("$HOMEBREW_CELLAR/luarocks/$LUAROCKS_VERSION/share/lua/5.1/?.lua")
-fi
-for str in "${lua_paths[@]}"; do
-  export LUA_PATH="$str;$LUA_PATH";
-done
-
-lua_cpaths=(
-"./?.so"
-"$BREW/lib/lua/5.1/?.so"
-"$BREW/lib/lua/5.1/loadall.so"
-"$HOME/.luarocks/lib/lua/5.1/?.so"
-)
-for str in "${lua_cpaths[@]}"; do
-  export LUA_CPATH="$str;$LUA_CPATH";
-done
+# Lua: mise provides lua 5.1 + luarocks. Projects that need LUA_PATH
+# (e.g. OpenResty apps like snapCloud) set it in their own mise.toml.
 
 if $IS_MACOS; then
   # This is odd... https://stackoverflow.com/a/53404317
@@ -57,7 +28,6 @@ export PATH="$BREW/sbin:$PATH"
 # Brew bin paths already loaded so brew can be loaded.
 paths=(
   "./bin"
-  "$HOME/.luarocks/bin"
   "$HOME/bin"
   "/usr/bin"
   "/usr/sbin"
@@ -84,8 +54,8 @@ for str in "${paths[@]}"; do
 done
 export PATH
 
-if [ -d "$BREW/opt/postgresql@16/bin" ]; then
-  export PATH="$BREW/opt/postgresql@16/bin:$PATH"
+if [ -d "$BREW/opt/postgresql@18/bin" ]; then
+  export PATH="$BREW/opt/postgresql@18/bin:$PATH"
 fi
 
 if command -v mise > /dev/null 2>&1; then

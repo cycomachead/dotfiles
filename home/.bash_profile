@@ -59,7 +59,7 @@ for option in autocd globstar; do
 done
 
 # Add tab completion for SSH hostnames based on ~/.ssh/config, ignoring wildcards
-[ -e "$HOME/.ssh/config" ] && complete -o "default" -o "nospace" -W "$(grep "^Host" ~/.ssh/config | grep -v "[?*]" | cut -d " " -f2 | tr ' ' '\n')" scp sftp ssh
+[ -e "$HOME/.ssh/config" ] && complete -o "default" -o "nospace" -W "$(awk '/^Host /{for (i = 2; i <= NF; i++) if ($i !~ /[?*]/) print $i}' ~/.ssh/config)" scp sftp ssh
 
 # Add tab completion for `defaults read|write NSGlobalDomain`
 # You could just use `-g` instead, but I like being explicit
@@ -79,8 +79,9 @@ if command -v gh &> /dev/null; then
   eval "$(gh completion -s bash)"
 fi
 
+# luarocks comes from mise; it errors where no lua version is set.
 if command -v luarocks &> /dev/null; then
-  source <(luarocks completion bash)
+  source <(luarocks completion bash 2>/dev/null)
 fi
 
 # Needed from some homebrew functions.
