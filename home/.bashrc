@@ -55,9 +55,10 @@ for str in "${paths[@]}"; do
 done
 export PATH
 
-if [ -d "$BREW/opt/postgresql@18/bin" ]; then
-  export PATH="$BREW/opt/postgresql@18/bin:$PATH"
-fi
+# Homebrew's postgresql@N is keg-only; use the newest one installed.
+for pg in $(ls -d "$BREW"/opt/postgresql@*/bin 2>/dev/null | sort -t@ -k2 -n | tail -1); do
+  export PATH="$pg:$PATH"
+done
 
 if command -v mise > /dev/null 2>&1; then
   eval "$(mise activate bash)"
