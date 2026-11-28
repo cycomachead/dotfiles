@@ -1,9 +1,192 @@
+tap "heroku/brew"
+tap "openresty/brew"
+# Official Amazon AWS command-line interface
+brew "awscli"
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
+# Programmable completion for Bash 3.2
+brew "bash-completion"
+# Programmable completion for Bash 4.2+
+brew "bash-completion@2"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Cross-platform make
+brew "cmake"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Isolated development environments using Docker
+brew "docker-compose"
+# Command-line tool for DigitalOcean
+brew "doctl"
+# Perl lib for reading and writing EXIF metadata
+brew "exiftool"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# GNU compiler collection
+brew "gcc"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Command-line interface to libgphoto2
+brew "gphoto2"
+brew "heroku/brew/heroku"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Interactive environments for writing and running code
+brew "jupyterlab"
+# Postgres C API library
+brew "libpq"
+# Powerful, lightweight programming language
+brew "lua"
+# Just-In-Time Compiler (JIT) for the Lua programming language
+brew "luajit"
+# Package manager for the Lua programming language
+brew "luarocks"
+# Mac App Store command-line interface
+brew "mas"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# 'traceroute' and 'ping' in a single tool
+brew "mtr"
+brew "openresty/brew/openresty"
+# Process manager for Procfile-based applications and tmux
+brew "overmind"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Perl compatible regular expressions library
+brew "pcre"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Object-relational database system
+brew "postgresql@16"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.13"
+# Cross-platform application and UI framework
+brew "qt"
+# Rsync for cloud storage
+brew "rclone"
+# Persistent key-value database, with built-in net interface
+brew "redis"
+# Powerful, clean, object-oriented scripting language
+brew "ruby"
+# Easiest, most secure way to use WireGuard and 2FA
+brew "tailscale"
+# Terminal multiplexer
+brew "tmux"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Open-source industry-supported PDF/A validation
+brew "verapdf"
+# Internet file retriever
+brew "wget"
+# JavaScript package manager
+brew "yarn"
+# General-purpose lossless data-compression library
+brew "zlib"
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
+# Command-line interface for 1Password
+cask "1password-cli"
+# Collection of apps and services for photography, design, video, web, and UX
+cask "adobe-creative-cloud"
+# Records audio from any application
+cask "audio-hijack"
+# Data backup and storage service
+cask "backblaze"
+# Communication with Canon EOS cameras
+cask "canon-eos-utility"
+# Hard disk backup and cloning utility
+cask "carbon-copy-cloner"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Voice and text chat software
+cask "discord"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Client for the Dropbox cloud storage service
+cask "dropbox"
+# Assign keys, and then decorate and label them
+cask "elgato-stream-deck"
+# Calendar software
+cask "fantastical"
+# Web browser
+cask "firefox"
+cask "font-inconsolata"
+cask "font-source-code-pro"
+# Tool to measure the computer system's performance
+cask "geekbench"
+# Web browser
+cask "google-chrome"
+# Web browser
+cask "google-chrome@canary"
+# Medical image viewer
+cask "horos"
+# Productivity tool
+cask "launchbar"
+# Software for Loupedeck consoles
+cask "loupedeck"
+# Full TeX Live distribution without GUI applications
+cask "mactex-no-gui"
+# Provides updates to various Microsoft products
+cask "microsoft-auto-update"
+# Spreadsheet software
+cask "microsoft-excel"
+# Email client
+cask "microsoft-outlook"
+# Presentation software
+cask "microsoft-powerpoint"
+# Meet, chat, call, and collaborate in just one place
+cask "microsoft-teams"
+# Word processor
+cask "microsoft-word"
+# Reverse proxy, secure introspectable tunnels to localhost
+cask "ngrok"
+# Scientific and technical publishing system built on Pandoc
+cask "quarto"
+# Web browser
+cask "safari-technology-preview"
+# Instant messaging application focusing on security
+cask "signal"
+# Team communication and collaboration software
+cask "slack"
+# Open-source code editor
+cask "visual-studio-code"
+# Open-source code editor
+cask "visual-studio-code@insiders"
+# App that provides drivers for older model scanners that are no longer supported
+cask "vuescan"
+# Video communication and virtual meeting platform
+cask "zoom"
+# Desktop client for the Zulip team chat platform
+cask "zulip"
+
+# Installed by hand on the Mac Pro; Homebrew has a cask for them.
+# Computer backup restore client
+cask "backblaze-restore"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# Endpoint health checks for Duo-protected applications
+cask "duo-desktop"
+# Transcode and manipulate REDCODE RAW footage
+cask "redcine-x-pro"
+
 mas "1Password for Safari", id: 1569813296
 mas "Apple Configurator", id: 1037126344
 mas "Bandbreite", id: 1528561380
-mas "Blackmagic Disk Speed Test", id: 425264550
 mas "Calculate84", id: 1459712793
 mas "Compressor", id: 424390742
+mas "Copilot", id: 6738511300
 mas "Facades", id: 6443868157
 mas "Final Cut Pro", id: 424389933
 mas "Flighty", id: 1358823008
@@ -13,7 +196,8 @@ mas "Keynote", id: 409183694
 mas "MixEffect", id: 1555812675
 mas "Motion", id: 434290957
 mas "Numbers", id: 409203825
-mas "Parcel", id: 639968404
+mas "Parcel", id: 375589283
+mas "Parcel Classic", id: 639968404
 mas "Patterns", id: 429449079
 mas "Photomator", id: 1444636541
 mas "SDIScanConverter", id: 1132602463
@@ -21,14 +205,20 @@ mas "ShutterCount Pro", id: 1441290690
 mas "Tailscale", id: 1475387142
 mas "TestFlight", id: 899247664
 mas "Under My Roof", id: 1524335878
+mas "WhatsApp", id: 310633997
+mas "XiaoSaiViewer", id: 1590273176
 vscode "adamhartford.vscode-base64"
 vscode "aki77.haml-lint"
 vscode "aki77.rails-routes"
 vscode "alexkrechik.cucumberautocomplete"
+vscode "anthropic.claude-code"
 vscode "benspaulding.procfile"
 vscode "blodwynn.featurehighlight"
+vscode "christianalexander.flip"
 vscode "commita.lua-templates"
+vscode "continue.continue"
 vscode "craigmaslowski.erb"
+vscode "davidanson.vscode-markdownlint"
 vscode "dbaeumer.vscode-eslint"
 vscode "deque-systems.vscode-axe-linter"
 vscode "dline.cobaltnext"
@@ -39,23 +229,29 @@ vscode "dotjoshjohnson.xml"
 vscode "eamodio.gitlens"
 vscode "editorconfig.editorconfig"
 vscode "esbenp.prettier-vscode"
+vscode "executablebookproject.myst-highlight"
 vscode "fabiospampinato.vscode-open-in-application"
 vscode "flesler.url-encode"
 vscode "gencer.html-slim-scss-css-class-completion"
 vscode "gerane.theme-cobalt"
+vscode "ginfuru.ginfuru-vscode-jekyll-syntax"
+vscode "ginfuru.vscode-jekyll-snippets"
 vscode "github.codespaces"
-vscode "github.copilot"
-vscode "github.copilot-chat"
+vscode "github.github-vscode-theme"
 vscode "github.remotehub"
+vscode "github.vscode-codeql"
 vscode "github.vscode-github-actions"
 vscode "github.vscode-pull-request-github"
+vscode "hbenl.vscode-test-explorer"
 vscode "janisdd.vscode-edit-csv"
 vscode "jithurjacob.nbpreviewer"
+vscode "kargware.vscode-extension-jekyll-kw"
 vscode "karunamurti.haml"
 vscode "keyring.lua"
 vscode "lynxish-developer.moonscript"
 vscode "mechatroner.rainbow-csv"
 vscode "misogi.ruby-rubocop"
+vscode "mitchdenny.ecdc"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
 vscode "ms-edgedevtools.vscode-edge-devtools"
@@ -69,6 +265,7 @@ vscode "ms-toolsai.jupyter"
 vscode "ms-toolsai.jupyter-keymap"
 vscode "ms-toolsai.jupyter-renderers"
 vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-powertoys"
 vscode "ms-toolsai.vscode-jupyter-slideshow"
 vscode "ms-vscode-remote.remote-containers"
 vscode "ms-vscode-remote.remote-ssh"
@@ -76,32 +273,53 @@ vscode "ms-vscode-remote.remote-ssh-edit"
 vscode "ms-vscode-remote.remote-wsl"
 vscode "ms-vscode-remote.vscode-remote-extensionpack"
 vscode "ms-vscode.azure-repos"
+vscode "ms-vscode.cmake-tools"
+vscode "ms-vscode.cpp-devtools"
 vscode "ms-vscode.cpptools"
+vscode "ms-vscode.cpptools-extension-pack"
+vscode "ms-vscode.cpptools-themes"
+vscode "ms-vscode.live-server"
 vscode "ms-vscode.makefile-tools"
 vscode "ms-vscode.remote-explorer"
 vscode "ms-vscode.remote-repositories"
 vscode "ms-vscode.remote-server"
+vscode "ms-vscode.test-adapter-converter"
+vscode "ms-vscode.vscode-typescript-next"
 vscode "ms-vscode.vscode-websearchforcopilot"
 vscode "ms-vscode.wordcount"
 vscode "ms-vsliveshare.vsliveshare"
+vscode "mtxr.sqltools"
 vscode "pedro-w.tmlanguage"
 vscode "pkief.material-icon-theme"
+vscode "pkosta2005.heroku-command"
 vscode "quarto.quarto"
+vscode "rebornix.ruby"
 vscode "redhat.vscode-commons"
 vscode "redhat.vscode-xml"
+vscode "redhat.vscode-yaml"
 vscode "reditorsupport.r"
 vscode "reditorsupport.r-syntax"
 vscode "richie5um2.vscode-sort-json"
 vscode "rinqu-eu.lua-indent"
+vscode "saoudrizwan.claude-dev"
 vscode "shd101wyy.markdown-preview-enhanced"
 vscode "shopify.ruby-lsp"
+vscode "shopify.theme-check-vscode"
 vscode "sianglim.slim"
+vscode "sissel.shopify-liquid"
+vscode "sorbet.sorbet-vscode-extension"
+vscode "streetsidesoftware.code-spell-checker"
+vscode "sumneko.lua"
 vscode "syler.sass-indented"
+vscode "tianyishi.rmarkdown"
 vscode "togusa09.tmlanguage"
 vscode "tomoki1207.pdf"
 vscode "tonybaloney.vscode-pets"
 vscode "trixnz.vscode-lua"
+vscode "twxs.cmake"
+vscode "typescriptteam.native-preview"
 vscode "vayan.haml"
 vscode "wesbos.theme-cobalt2"
 vscode "wholroyd.jinja"
 vscode "william-voyek.vscode-nginx"
+vscode "wingrunr21.vscode-ruby"

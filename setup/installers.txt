@@ -1,0 +1,31 @@
+# Installers that Homebrew has no cask for. Read by installers.sh.
+#   direct | Name | URL      downloaded into ~/dev/installers
+#   page   | Name | URL      needs a click-through in the browser
+# Checked 2026-11-28; bump the URLs when new versions come out.
+
+# --- Canon imagePROGRAF PRO-1100 -------------------------------------------
+# From Canon Japan's PRO-1100 list (multi-language builds):
+#   https://canon.jp/support/software/os/select?pr=6003&os=172
+# Install the driver first. The driver, Professional Print & Layout,
+# Easy-PhotoPrint Editor and the media file were listed for macOS 26 but not
+# yet for macOS 27.
+direct | PRO-1100 CUPS printer driver 30.10.1.0  | https://gdlp01.c-wss.com/gds/6/0100012336/03/mcpd-mac-pro_1100-30_10_1_0-ea21_3.dmg
+direct | Professional Print & Layout 1.6.1       | https://gdlp01.c-wss.com/gds/9/0200006679/06/mP2L-mac-1_6_1-ea10_3.dmg
+direct | Media Configuration Tool 1.8.6          | https://gdlp01.c-wss.com/gds/0/0200007700/01/mmct-mac-1_8_6-ea10_3.dmg
+direct | PRO-1100 media information file 02      | https://gdlp01.c-wss.com/gds/5/0200007155/02/PRO-1100-MIF-02.zip
+direct | Device Management Console 1.5.4         | https://gdlp01.c-wss.com/gds/3/0200007703/01/mccm-mac-1_5_4-ea10_3-1.dmg
+direct | Accounting Manager 1.6.8                | https://gdlp01.c-wss.com/gds/1/0200007701/01/mac_-mac-1_6_8-ea10_3.dmg
+direct | Quick Utility Toolbox 2.6.7             | https://gdlp01.c-wss.com/gds/4/0200007454/02/msop-mac-2_6_7-ea12_5.dmg
+direct | Wi-Fi Connection Assistant 1.20.0       | https://gdlp01.c-wss.com/gds/9/0200005259/15/mdsu-mac-1_20_0-ea21_3.dmg
+direct | Easy-PhotoPrint Editor 1.10.6           | https://gdlp01.c-wss.com/gds/5/0200007475/03/mepd-mac-1_10_6-ea11-1.dmg
+direct | PRO-1100 firmware update utility 2.040  | https://gdlp01.c-wss.com/gds/7/0400010927/02/mfuu_-mac-pro1100-2040-ea7.dmg
+
+# --- Blackmagic Design -----------------------------------------------------
+# Blackmagic only hands out download links from its support pages.
+page | Desktop Video 16.5              | https://www.blackmagicdesign.com/support/family/capture-and-playback
+page | ATEM Switchers 11.0.1           | https://www.blackmagicdesign.com/support/family/atem-live-production-switchers
+page | Blackmagic Converters 12.4.2    | https://www.blackmagicdesign.com/support/family/broadcast-and-atem-converters
+page | HyperDeck 9.0.2                 | https://www.blackmagicdesign.com/support/family/disk-recorders
+page | Blackmagic Video Assist 3.23    | https://www.blackmagicdesign.com/support/family/disk-recorders
+page | Blackmagic Streaming 4.2.4      | https://www.blackmagicdesign.com/support/family/streaming-and-encoding
+page | Blackmagic RAW 6.0              | https://www.blackmagicdesign.com/support/family/professional-cameras

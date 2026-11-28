@@ -32,4 +32,7 @@ echo "Install complete!"
 
 mise use -g node@lts ruby@3.4 python@3.12
 
-echo 'eval "$(mise activate bash)"' >> ~/.bashrc
+# home/.bashrc already activates mise; only add it to a .bashrc that doesn't.
+if ! grep -q 'mise activate' ~/.bashrc 2>/dev/null; then
+    echo 'eval "$(mise activate bash)"' >> ~/.bashrc
+fi

@@ -8,6 +8,11 @@ else
     brew update
 fi
 
+# A fresh Apple silicon install isn't on the PATH of this shell yet.
+if ! which -s brew && [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
 brew doctor
 
 brew install bash
@@ -17,14 +22,13 @@ brew install asdf
 
 ## Get essential apps setup ASAP
 export HOMEBREW_CASK_OPTS="--no-quarantine"
-brew tap homebrew/cask-versions
 
 brew install 1password
 open -a 1password
 brew install launchbar
 brew install python3
 brew install slack
-brew install visual-studio-code-insiders
+brew install visual-studio-code@insiders
 brew install zoom
 brew install fantastical
 
@@ -34,10 +38,7 @@ open -a launchbar
 BREW_PREFIX=`brew --prefix`
 
 # Switch to using brew-installed bash as default shell
-if ! fgrep -q "${BREW_PREFIX}/bin/bash" /etc/shells; then
-  echo "${BREW_PREFIX}/bin/bash" | sudo tee -a /etc/shells;
-  chsh -s "${BREW_PREFIX}/bin/bash";
-fi;
+"$(dirname "$0")/login_shell.sh"
 
 python3 -m pip install --upgrade pip
 
@@ -52,8 +53,8 @@ pip3 install virtualenv
 
 # sudo gem update --system
 
-# Use the Brewfile in the root of the repo.
-# Regenerate with `mv Brewfile Brewfile.old && brew bundle dump`
-brew bundle install
+# Install everything from a Brewfile; defaults to the Mac Pro's.
+# Regenerate one for this machine with brew/update.sh
+brew bundle install --file="${BREWFILE:-$(dirname "$0")/../brew/Brewfile.Yosemite-Pro}"
 
 brew cleanup
