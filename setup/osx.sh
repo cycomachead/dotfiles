@@ -281,6 +281,19 @@ defaults write com.apple.Safari NeverUseBackgroundColorInToolbar -bool true
 defaults write com.apple.Safari ShowFullURLInSmartSearchField -bool true
 defaults write com.apple.Safari ShowIconsInTabs -bool true
 defaults write com.apple.Safari DownloadsPath -string "$HOME/Desktop"
+# Keep the downloads list until cleared by hand; never open "safe" downloads
+defaults write com.apple.Safari DownloadsClearingPolicy -int 0
+defaults write com.apple.Safari AutoOpenSafeDownloads -bool false
+# Reopen last session's windows; blank homepage
+defaults write com.apple.Safari AlwaysRestoreSessionAtLaunch -bool true
+defaults write com.apple.Safari HomePage -string ""
+# Search: no Safari Suggestions, Quick Website Search or Top Hit preloading
+defaults write com.apple.Safari UniversalSearchEnabled -bool false
+defaults write com.apple.Safari WebsiteSpecificSearchEnabled -bool false
+defaults write com.apple.Safari PreloadTopHit -bool false
+# Tab highlights each item on a webpage (links too)
+defaults write com.apple.Safari "WebKitPreferences.tabFocusesLinks" -bool true
+defaults write com.apple.Safari WebKitTabToLinksPreferenceKey -bool true
 # (app-preferences/safari.plist is the Mac Pro's full Safari dump, kept for
 # reference; importing it would replace all of Safari's current settings.)
 
