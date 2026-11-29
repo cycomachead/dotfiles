@@ -138,6 +138,11 @@ defaults write com.apple.universalaccess closeViewSmoothImages -int 1
 defaults write com.apple.universalaccess closeViewWindowMode -int 1
 defaults write com.apple.universalaccess closeViewZoomFactor -float 1.53
 defaults write com.apple.universalaccess closeViewZoomMode -int 0
+# Hover Text on; hold Option (not Command) to show it. hoverTextModifier is
+# the menu choice in Settings, not a key mask: 1 = Option (read back after
+# picking Option in System Settings on macOS 27).
+defaults write com.apple.universalaccess hoverTextEnabled -bool true
+defaults write com.apple.universalaccess hoverTextModifier -int 1
 defaults write com.apple.universalaccess mouseDriverCursorSize -float 2.56
 
 ###############################################################################
