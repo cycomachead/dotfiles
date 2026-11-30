@@ -306,11 +306,25 @@ defaults write com.apple.Safari WebKitTabToLinksPreferenceKey -bool true
 # Terminal                                                                    #
 ###############################################################################
 
-# Use a modified version of the Pro theme by default in Terminal.app
-open "../apps/Michael.terminal"
-sleep 1 # Wait a bit to make sure the theme is loaded
-defaults write com.apple.terminal "Default Window Settings" -string "Michael"
-defaults write com.apple.terminal "Startup Window Settings" -string "Michael"
+# Default theme: a copy of macOS's Clear Dark with Source Code Pro 22pt. The
+# font is a Homebrew cask that tools.sh installs after this script; relaunch
+# Terminal once it's there. Opening the file imports the theme and opens a
+# window; skip that if it's already there, so re-runs don't import it again.
+# To re-import an edited file, delete the theme in Terminal first.
+terminal_theme="Michael Clear Dark"
+if ! defaults export com.apple.Terminal - | plutil -extract "Window Settings.$terminal_theme" xml1 -o /dev/null - > /dev/null 2>&1; then
+    open -a Terminal "../apps/$terminal_theme.terminal"
+    sleep 2 # Wait for Terminal to load the theme
+fi
+defaults write com.apple.Terminal "Default Window Settings" -string "$terminal_theme"
+defaults write com.apple.Terminal "Startup Window Settings" -string "$terminal_theme"
+# Also tell the running Terminal, which can otherwise write its old choice back
+osascript > /dev/null <<EOT || echo "Could not set the theme in the running Terminal; relaunch it"
+tell application "Terminal"
+    set default settings to settings set "$terminal_theme"
+    set startup settings to settings set "$terminal_theme"
+end tell
+EOT
 
 ###############################################################################
 # Time Machine                                                                #
