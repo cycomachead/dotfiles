@@ -70,8 +70,6 @@ brew "rclone"
 brew "redis"
 # Powerful, clean, object-oriented scripting language
 brew "ruby"
-# Easiest, most secure way to use WireGuard and 2FA
-brew "tailscale"
 # Terminal multiplexer
 brew "tmux"
 # Display directories as trees (with optional color/HTML output)
@@ -156,6 +154,9 @@ cask "safari-technology-preview"
 cask "signal"
 # Team communication and collaboration software
 cask "slack"
+# Mesh VPN based on WireGuard (standalone build; its pkg installs the
+# `tailscale` CLI in /usr/local/bin, which talks to the app)
+cask "tailscale-app"
 # Open-source code editor
 cask "visual-studio-code"
 # Open-source code editor
@@ -195,7 +196,6 @@ mas "Patterns", id: 429449079
 mas "Photomator", id: 1444636541
 mas "SDIScanConverter", id: 1132602463
 mas "ShutterCount Pro", id: 1441290690
-mas "Tailscale", id: 1475387142
 mas "TestFlight", id: 899247664
 mas "Under My Roof", id: 1524335878
 mas "WhatsApp", id: 310633997

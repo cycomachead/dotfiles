@@ -188,6 +188,29 @@ defaults write com.apple.frameworks.diskimages skip-verify-remote -bool true
 # Use list view in all Finder windows by default
 # Four-letter codes for the other view modes: `icnv`, `clmv`, `Flwv`
 defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
+defaults write com.apple.finder FXPreferredSearchViewStyle -string "Nlsv"
+defaults write com.apple.finder SearchRecentsSavedViewStyle -string "Nlsv"
+
+# List view: 18pt text and calculate all sizes.
+# The View Options dialog stops at 16pt, but Finder honours larger values.
+# The settings are nested dictionaries, which `defaults write` can't reach, so
+# export the domain, edit it with PlistBuddy and import it back (going through
+# cfprefsd, rather than editing the plist file underneath it).
+# StandardViewSettings is what "Use as Defaults" writes; the others are the
+# windows that keep their own settings (Computer, Trash, packages, Recents).
+finder_plist="$(mktemp -t finder-defaults)"
+defaults export com.apple.finder "$finder_plist"
+for view in StandardViewSettings ComputerViewSettings TrashViewSettings PackageViewSettings SearchRecentsViewSettings; do
+	for list in ListViewSettings ExtendedListViewSettingsV2; do
+		for setting in "textSize integer 18" "calculateAllSizes bool true"; do
+			set -- $setting
+			/usr/libexec/PlistBuddy -c "Set :$view:$list:$1 $3" "$finder_plist" 2>/dev/null ||
+				/usr/libexec/PlistBuddy -c "Add :$view:$list:$1 $2 $3" "$finder_plist"
+		done
+	done
+done
+defaults import com.apple.finder "$finder_plist"
+rm -f "$finder_plist"
 
 # New window location; must specify a full path.
 defaults write com.apple.finder NewWindowTarget -string "PfDe"
