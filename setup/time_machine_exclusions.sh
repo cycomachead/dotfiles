@@ -1,19 +1,24 @@
 #!/usr/bin/env bash
 # Keep big, re-downloadable caches and AI model data out of Time Machine.
 #
-#   setup/time_machine_exclusions.sh            exclude everything in EXCLUDE
+#   setup/time_machine_exclusions.sh            exclude everything in EXCLUDE (sudo)
 #   setup/time_machine_exclusions.sh --status   show what is excluded, and sizes
-#   setup/time_machine_exclusions.sh --remove   back these paths up again
+#   setup/time_machine_exclusions.sh --remove   back these paths up again (sudo)
 #
-# Safe to re-run; run it again after adding a path or installing a new tool.
+# Safe to re-run; run it again after adding a path to EXCLUDE.
 #
-# These are "sticky" exclusions: an extended attribute on the directory itself,
-# so no sudo is needed and the exclusion follows a move or rename. It is lost
-# if the directory is deleted and re-created, and a path that doesn't exist yet
-# can't be marked: both are fixed by running this again. Sticky exclusions are
-# not shown in System Settings > Time Machine > Options; use --status.
+# These are fixed-path exclusions (tmutil addexclusion -p): they are stored in
+# /Library/Preferences/com.apple.TimeMachine.plist (SkipPaths), are listed in
+# System Settings > Time Machine > Options, and work for folders that don't
+# exist yet, so model stores are covered before a tool is ever installed.
+# A folder that is moved or renamed is backed up again under its new path.
+#
+# Earlier versions set "sticky" exclusions (an xattr on the folder, not shown in
+# Settings); running this removes those so only one kind is in use.
 #
 # ~/Library/Caches is not listed: Time Machine always skips it.
+# External drives need nothing here: Time Machine only backs up the startup disk
+# unless a drive is added in Settings.
 
 EXCLUDE=(
     # XDG cache. Mostly ~/.cache/huggingface, where ../ai keeps MLX model
@@ -23,16 +28,33 @@ EXCLUDE=(
     "$HOME/.venv-vllm-metal"
     # Pythons installed by uv.
     "$HOME/.local/share/uv"
-    # Model stores of other local-LLM tools, when they are installed.
+    # Model stores of other local-LLM tools, whether or not they are installed.
     "$HOME/.ollama/models"
     "$HOME/.lmstudio/models"
+    # Claude desktop app's VM image (~10 GB once its VM features are used).
+    "$HOME/Library/Application Support/Claude/vm_bundles"
+    # Docker VMs. They also hold container volumes: dump any database that
+    # lives only in Docker to a normal folder if it needs backing up.
+    "$HOME/Library/Containers/com.docker.docker/Data/vms"
+    "$HOME/.orbstack"
+    "$HOME/.colima"
+    "$HOME/.lima"
+    # Xcode build products and simulator / device caches.
+    "$HOME/Library/Developer/Xcode/DerivedData"
+    "$HOME/Library/Developer/CoreSimulator/Caches"
+    "$HOME/Library/Developer/Xcode/iOS DeviceSupport"
+    # Backblaze restore app's working files (restores in progress).
+    "$HOME/Library/Application Support/BackblazeRestore"
 )
+# Not listed on purpose: UTM / Parallels VMs (usually real machines with data).
 
-ATTR=com.apple.metadata:com_apple_backup_excludeItem
+PREFS=/Library/Preferences/com.apple.TimeMachine
+STICKY=com.apple.metadata:com_apple_backup_excludeItem
 
-# Read the attribute rather than `tmutil isexcluded`, which hung for minutes
-# on ~/.cache here.
-is_excluded() { xattr -p "$ATTR" "$1" >/dev/null 2>&1; }
+# Paths in SkipPaths, one per line.
+skip_paths() { defaults read "$PREFS" SkipPaths 2>/dev/null | sed -n 's/^ *"\(.*\)",\{0,1\}$/\1/p'; }
+is_excluded() { skip_paths | grep -Fxq "$1"; }
+has_sticky() { xattr -p "$STICKY" "$1" >/dev/null 2>&1; }
 
 mode="${1:-}"
 case "$mode" in
@@ -40,25 +62,20 @@ case "$mode" in
     *) echo "usage: $0 [--status|--remove]" >&2; exit 2 ;;
 esac
 
-# Created up front so a new Mac is covered before the first model download.
-[ -n "$mode" ] || mkdir -p "$HOME/.cache"
-
 failed=0
 for path in "${EXCLUDE[@]}"; do
     name="~${path#"$HOME"}"
-    if [ ! -e "$path" ]; then
-        echo "Not there yet:      $name"
-        continue
-    fi
     case "$mode" in
         --status)
             if is_excluded "$path"; then state="Excluded:"; else state="BACKED UP:"; fi
-            printf '%-19s %s (%s)\n' "$state" "$name" "$(du -sh "$path" 2>/dev/null | cut -f1)"
+            if [ -e "$path" ]; then size="$(du -sh "$path" 2>/dev/null | cut -f1)"; else size="not there yet"; fi
+            printf '%-12s %s (%s)\n' "$state" "$name" "$size"
             ;;
         --remove)
+            has_sticky "$path" && tmutil removeexclusion "$path"
             if ! is_excluded "$path"; then
                 echo "Already backed up:  $name"
-            elif tmutil removeexclusion "$path"; then
+            elif sudo tmutil removeexclusion -p "$path"; then
                 echo "Backing up again:   $name"
             else
                 failed=1
@@ -67,12 +84,15 @@ for path in "${EXCLUDE[@]}"; do
         *)
             if is_excluded "$path"; then
                 echo "Already excluded:   $name"
-            elif tmutil addexclusion "$path" && is_excluded "$path"; then
+            elif sudo tmutil addexclusion -p "$path" && is_excluded "$path"; then
                 echo "Excluded:           $name"
             else
                 echo "Could not exclude:  $name" >&2
                 failed=1
+                continue
             fi
+            # Drop the old sticky exclusion; the fixed path now covers it.
+            has_sticky "$path" && tmutil removeexclusion "$path"
             ;;
     esac
 done
