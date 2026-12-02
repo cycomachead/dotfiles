@@ -35,6 +35,9 @@ chmod +x ./setup/osx.sh
 ./setup/tools.sh
 ./setup/mise.sh
 
+# Keep big caches and AI model data out of Time Machine
+./setup/time_machine_exclusions.sh
+
 # Dock, Finder sidebar, login items, and installers Homebrew can't provide
 ./setup/dock.sh
 ./setup/finder_sidebar.sh
