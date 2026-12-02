@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- NOT INSTALLED. To schedule nightly at 2:30 am, after reviewing a dry run:
+       cp com.michael.photo-sync.plist ~/Library/LaunchAgents/
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.michael.photo-sync.plist
+     To remove:
+       launchctl bootout gui/$(id -u)/com.michael.photo-sync -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.michael.photo-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/michael/dev/dotfiles/backup/photos-to-synology/sync_to_synology.sh</string>
+    <string>--run</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/Users/michael/Library/Logs/photos-to-synology/launchd.out</string>
+  <key>StandardErrorPath</key><string>/Users/michael/Library/Logs/photos-to-synology/launchd.err</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

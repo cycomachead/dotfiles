@@ -1,0 +1,14 @@
+.DS_Store
+.Spotlight-V100/
+.fseventsd/
+.Trashes/
+.TemporaryItems/
+.DocumentRevisions-V100*/
+.bzvol/
+._*
+# Lightroom caches (rebuildable, ~350 GB)
+*Previews.lrdata/
+*Smart Previews.lrdata/
+*Helper.lrdata/
+*.lrcat.lock
+Temporary Import Data.db*
