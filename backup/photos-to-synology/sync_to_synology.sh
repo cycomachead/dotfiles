@@ -69,11 +69,13 @@ while IFS='|' read -r SRC DST OPT; do
   JOBLOG=$(mktemp -t photosync)
   "$RSYNC" "${FLAGS[@]}" ${extra[@]+"${extra[@]}"} "$SRC/" "$DST/" >"$JOBLOG" 2>&1
   rc=$?; cat "$JOBLOG" >> "$LOG"; [ $rc -ne 0 ] && { log "rsync exit $rc for $SRC"; status=$rc; }
-  # count transfers: a listed file is "changed" if it already exists on the NAS, else "new"
+  # count transfers from rsync's itemized output: ">f+++++++++" is a new file;
+  # any other ">f" line replaced a NAS file (its old version is in the safety net).
   jn=0; jc=0
-  while IFS= read -r f; do
-    if [ -e "$DST/$f" ]; then jc=$((jc+1)); echo "CHANGED $DST/$f" >> "$LOG.changed"; else jn=$((jn+1)); fi
-  done < <(sed -n 's/^>f[^ ]* //p' "$JOBLOG")
+  while IFS= read -r line; do
+    if [[ "$line" == ">f+++++++++ "* ]]; then jn=$((jn+1))
+    else jc=$((jc+1)); echo "CHANGED $DST/${line#* }" >> "$LOG.changed"; fi
+  done < <(grep '^>f' "$JOBLOG")
   rm -f "$JOBLOG"; new=$((new+jn)); changed=$((changed+jc))
   log "    $jn new, $jc changed"
 done < "$CONF"
